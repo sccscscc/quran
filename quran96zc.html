@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holy Quran — Kurdish Sorani & English</title>
+
+  <!-- Step 2: Best Google Fonts for English, Kurdish Sorani & Quran Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Step 3: Black & Dark Purple Theme Styling -->
+  <style>
+    :root {
+      --bg-black: #05040a;
+      --bg-deep: #0b0716;
+      --surface: #120b24;
+      --surface-hover: #1a1033;
+      --border: rgba(168, 85, 247, 0.22);
+      --border-strong: rgba(168, 85, 247, 0.55);
+      --purple: #8b5cf6;
+      --purple-glow: #a855f7;
+      --purple-soft: #ddd6fe;
+      --text-main: #f5f3ff;
+      --text-en: #d4d4d8;
+      --text-ku: #e9d5ff;
+      --text-muted: #9ca3af;
+      --arabic-size: 2rem;
+      --trans-size: 1.05rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(139, 92, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(88, 28, 135, 0.14), transparent 40%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Custom Purple Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-black); }
+    ::-webkit-scrollbar-thumb {
+      background: #2e1a52;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+    /* Sticky Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 5, 16, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--purple-soft);
+      font-family: 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="number"], button {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--purple-glow);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+    }
+
+    button.primary:hover {
+      filter: brightness(1.12);
+    }
+
+    button.active {
+      background: rgba(139, 92, 246, 0.24);
+      border-color: var(--purple-glow);
+      color: #fff;
+    }
+
+    .page-input-wrap {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-input-wrap.show {
+      display: inline-flex;
+    }
+
+    .page-input-wrap input {
+      width: 82px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1080px;
+      margin: 26px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Surah / Page Banner */
+    .banner {
+      background: linear-gradient(145deg, #130b26, #0a0613);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .banner-title h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .banner-title .arabic-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      color: var(--purple-soft);
+      margin-right: 8px;
+    }
+
+    .banner-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Ayah Card */
+    .verses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ayah-card {
+      background: linear-gradient(180deg, var(--surface) 0%, #0d0819 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ayah-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 28px rgba(139, 92, 246, 0.12);
+    }
+
+    .ayah-card.playing {
+      border-color: var(--purple-glow);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.28);
+      background: linear-gradient(180deg, #1b1035 0%, #100921 100%);
+    }
+
+    .ayah-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.12);
+    }
+
+    .ayah-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--purple-soft);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge.subtle {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Arabic Text */
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: var(--arabic-size);
+      line-height: 2.15;
+      text-align: right;
+      direction: rtl;
+      color: #ffffff;
+      margin-bottom: 18px;
+      word-spacing: 2px;
+    }
+
+    /* Translations Container */
+    .translations {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .trans-block {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(5, 4, 10, 0.45);
+      border: 1px solid rgba(168, 85, 247, 0.1);
+    }
+
+    .trans-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-glow);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* Kurdish Sorani Font & RTL */
+    .kurdish-text {
+      font-family: 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+      font-size: var(--trans-size);
+      line-height: 1.9;
+      direction: rtl;
+      text-align: right;
+      color: var(--text-ku);
+    }
+
+    /* English Font & LTR */
+    .english-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: var(--trans-size);
+      line-height: 1.75;
+      direction: ltr;
+      text-align: left;
+      color: var(--text-en);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Loading & Error States */
+    .status-box {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--purple-soft);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(168, 85, 247, 0.2);
+      border-top-color: var(--purple-glow);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: rgba(8, 5, 16, 0.6);
+    }
+
+    @media (max-width: 640px) {
+      .ayah-card { padding: 18px 16px; }
+      :root { --arabic-size: 1.7rem; --trans-size: 0.98rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 4: Header & Controls -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-badge">قرآن</div>
+        <div>
+          <h1>Al-Quran Al-Kareem</h1>
+          <span>وەرگێڕانی کوردی (سۆرانی) &amp; English</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <!-- Browse Mode -->
+        <select id="modeSelect" title="Browse Mode">
+          <option value="surah">By Surah (1–114)</option>
+          <option value="page">By Mushaf Page (1–604)</option>
+        </select>
+
+        <!-- Surah Selector -->
+        <select id="surahSelect" title="Choose Surah"></select>
+
+        <!-- Page Selector (hidden unless Page mode is selected) -->
+        <div id="pageInputWrap" class="page-input-wrap">
+          <input id="pageInput" type="number" min="1" max="604" value="1" />
+          <button id="goPageBtn" type="button">Go</button>
+        </div>
+
+        <!-- Language Filter -->
+        <select id="langFilter" title="Translation Language">
+          <option value="both">EN + کوردی</option>
+          <option value="ku">کوردی تەنها (Kurdish)</option>
+          <option value="en">English Only</option>
+        </select>
+
+        <!-- Font Size -->
+        <button id="fontDownBtn" type="button" title="Decrease font">A-</button>
+        <button id="fontUpBtn" type="button" title="Increase font">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Reader -->
+  <main>
+    <section class="banner">
+      <div class="banner-title">
+        <h2 id="bannerHeading">
+          <span class="arabic-name" id="bannerArabic">سُورَةُ ٱلْفَاتِحَةِ</span>
+          <span id="bannerEnglish">1. Al-Faatiha</span>
+        </h2>
+        <div class="banner-meta" id="bannerMeta">Loading metadata...</div>
+      </div>
+
+      <div class="banner-actions">
+        <button id="prevBtn" type="button">← Previous</button>
+        <button id="playAllBtn" class="primary" type="button">▶ Play All</button>
+        <button id="nextBtn" type="button">Next →</button>
+      </div>
+    </section>
+
+    <section id="versesContainer" class="verses-list">
+      <div class="status-box">
+        <div class="spinner"></div>
+        <p>Loading Quran verses...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Quran Text: Uthmani • Kurdish Sorani: تەفسیری ئاسان (Burhan Muhammad-Amin) • English: Saheeh International • Audio: Mishary Alafasy
+  </footer>
+
+  <!-- Step 5: Pure JavaScript API & Audio Logic -->
+  <script>
+    const API_BASE = "https://api.alquran.cloud/v1";
+
+    // App State
+    let mode = "surah"; // "surah" | "page"
+    let currentSurah = 1;
+    let currentPage = 1;
+    let langMode = "both";
+    let arabicFontScale = 2.0;
+    let transFontScale = 1.05;
+
+    // Audio State
+    const audioPlayer = new Audio();
+    let currentPlaylist = [];
+    let activeAudioIndex = -1;
+    let isPlayingAll = false;
+
+    // DOM Elements
+    const modeSelect = document.getElementById("modeSelect");
+    const surahSelect = document.getElementById("surahSelect");
+    const pageInputWrap = document.getElementById("pageInputWrap");
+    const pageInput = document.getElementById("pageInput");
+    const goPageBtn = document.getElementById("goPageBtn");
+    const langFilter = document.getElementById("langFilter");
+    const fontDownBtn = document.getElementById("fontDownBtn");
+    const fontUpBtn = document.getElementById("fontUpBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const playAllBtn = document.getElementById("playAllBtn");
+    const bannerArabic = document.getElementById("bannerArabic");
+    const bannerEnglish = document.getElementById("bannerEnglish");
+    const bannerMeta = document.getElementById("bannerMeta");
+    const versesContainer = document.getElementById("versesContainer");
+
+    // Cache loaded Surahs/Pages in memory for instant back-navigation
+    const cache = {};
+
+    // Initialize app
+    async function init() {
+      await loadSurahList();
+      await loadSurah(1);
+    }
+
+    // Fetch list of 114 Surahs
+    async function loadSurahList() {
+      try {
+        const res = await fetch(`${API_BASE}/surah`);
+        const json = await res.json();
+        surahSelect.innerHTML = "";
+        json.data.forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s.number;
+          opt.textContent = `${s.number}. ${s.englishName} (${s.name})`;
+          surahSelect.appendChild(opt);
+        });
+      } catch (err) {
+        console.error("Failed to load surah list:", err);
+      }
+    }
+
+    // Load a Surah (Arabic + English + Kurdish Sorani + Audio)
+    async function loadSurah(num) {
+      stopAudio();
+      currentSurah = num;
+      surahSelect.value = num;
+      showLoading(`Loading Surah ${num}...`);
+
+      const cacheKey = `surah-${num}`;
+      try {
+        let data = cache[cacheKey];
+        if (!data) {
+          const url = `${API_BASE}/surah/${num}/editions/quran-uthmani,en.sahih,ku.asan,ar.alafasy`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Network error");
+          const json = await res.json();
+          data = json.data; // [arabic, english, kurdish, audio]
+          cache[cacheKey] = data;
+        }
+
+        const [ar, en, ku, au] = data;
+
+        bannerArabic.textContent = ar.name;
+        bannerEnglish.textContent = `${ar.number}. ${ar.englishName} — ${ar.englishNameTranslation}`;
+        bannerMeta.textContent = `${ar.revelationType} • ${ar.numberOfAyahs} Verses • Kurdish: تەفسیری ئاسان • English: Saheeh International`;
+
+        const verses = ar.ayahs.map((ayah, i) => ({
+          numberGlobal: ayah.number,
+          numberInSurah: ayah.numberInSurah,
+          surahName: ar.englishName,
+          page: ayah.page,
+          juz: ayah.juz,
+          arabic: ayah.text,
+          english: en.ayahs[i] ? en.ayahs[i].text : "",
+          kurdish: ku.ayahs[i] ? ku.ayahs[i].text : "",
+          audio: au.ayahs[i] ? au.ayahs[i].audio : `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ayah.number}.mp3`
+        }));
+
+        renderVerses(verses);
+        updateNavButtons();
+      } catch (err) {
+        showError("Could not load Surah. Please check your internet connection and try again.");
+      }
+    }
+
+    // Load a Mushaf Page (1–604)
+    async function loadPage(pageNum) {
+      stopAudio();
+      pageNum = Math.max(1, Math.min(604, Number(pageNum) || 1));
+      currentPage = pageNum;
+      pageInput.value = pageNum;
+      showLoading(`Loading Mushaf Page ${pageNum}...`);
+
+      const cacheKey = `page-${pageNum}`;
+      try {
+        let data = cache[cacheKey];
+        if (!data) {
+          const [arRes, enRes, kuRes] = await Promise.all([
+            fetch(`${API_BASE}/page/${pageNum}/quran-uthmani`),
+            fetch(`${API_BASE}/page/${pageNum}/en.sahih`),
+            fetch(`${API_BASE}/page/${pageNum}/ku.asan`)
+          ]);
+          const [arJson, enJson, kuJson] = await Promise.all([
+            arRes.json(),
+            enRes.json(),
+            kuRes.json()
+          ]);
+          data = [arJson.data, enJson.data, kuJson.data];
+          cache[cacheKey] = data;
+        }
+
+        const [ar, en, ku] = data;
+        const firstSurah = ar.ayahs[0]?.surah;
+
+        bannerArabic.textContent = `صفحة ${pageNum}`;
+        bannerEnglish.textContent = `Mushaf Page ${pageNum} of 604`;
+        bannerMeta.textContent = firstSurah
+          ? `Starts at Surah ${firstSurah.englishName} (${firstSurah.name}) • ${ar.ayahs.length} Verses on this page`
+          : `${ar.ayahs.length} Verses on this page`;
+
+        const verses = ar.ayahs.map((ayah, i) => ({
+          numberGlobal: ayah.number,
+          numberInSurah: ayah.numberInSurah,
+          surahName: ayah.surah ? ayah.surah.englishName : "",
+          page: ayah.page,
+          juz: ayah.juz,
+          arabic: ayah.text,
+          english: en.ayahs[i] ? en.ayahs[i].text : "",
+          kurdish: ku.ayahs[i] ? ku.ayahs[i].text : "",
+          audio: `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ayah.number}.mp3`
+        }));
+
+        renderVerses(verses);
+        updateNavButtons();
+      } catch (err) {
+        showError("Could not load Mushaf Page. Please try again.");
+      }
+    }
+
+    // Render Verse Cards Safely
+    function renderVerses(verses) {
+      currentPlaylist = verses.map((v) => v.audio);
+      versesContainer.innerHTML = "";
+
+      verses.forEach((v, idx) => {
+        const card = document.createElement("article");
+        card.className = "ayah-card";
+        card.id = `ayah-card-${idx}`;
+
+        // Top Bar
+        const top = document.createElement("div");
+        top.className = "ayah-top";
+
+        const badges = document.createElement("div");
+        badges.className = "ayah-badges";
+
+        const ayahBadge = document.createElement("span");
+        ayahBadge.className = "badge";
+        ayahBadge.textContent = mode === "page"
+          ? `${v.surahName} • Ayah ${v.numberInSurah}`
+          : `Ayah ${v.numberInSurah}`;
+
+        const metaBadge = document.createElement("span");
+        metaBadge.className = "badge subtle";
+        metaBadge.textContent = `Page ${v.page} • Juz ${v.juz}`;
+
+        badges.appendChild(ayahBadge);
+        badges.appendChild(metaBadge);
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "play-ayah-btn";
+        playBtn.dataset.index = idx;
+        playBtn.textContent = "▶ Listen";
+        playBtn.addEventListener("click", () => togglePlayIndex(idx, false));
+
+        top.appendChild(badges);
+        top.appendChild(playBtn);
+
+        // Arabic Text
+        const arDiv = document.createElement("div");
+        arDiv.className = "arabic-text";
+        arDiv.lang = "ar";
+        arDiv.textContent = v.arabic;
+
+        // Translations
+        const transWrap = document.createElement("div");
+        transWrap.className = "translations";
+
+        // Kurdish Block
+        const kuBlock = document.createElement("div");
+        kuBlock.className = "trans-block ku-block";
+        if (langMode === "en") kuBlock.classList.add("hidden");
+
+        const kuLabel = document.createElement("div");
+        kuLabel.className = "trans-label";
+        kuLabel.textContent = "کوردی (سۆرانی) — تەفسیری ئاسان";
+
+        const kuText = document.createElement("div");
+        kuText.className = "kurdish-text";
+        kuText.lang = "ckb";
+        kuText.textContent = v.kurdish;
+
+        kuBlock.appendChild(kuLabel);
+        kuBlock.appendChild(kuText);
+
+        // English Block
+        const enBlock = document.createElement("div");
+        enBlock.className = "trans-block en-block";
+        if (langMode === "ku") enBlock.classList.add("hidden");
+
+        const enLabel = document.createElement("div");
+        enLabel.className = "trans-label";
+        enLabel.textContent = "English — Saheeh International";
+
+        const enText = document.createElement("div");
+        enText.className = "english-text";
+        enText.lang = "en";
+        enText.textContent = v.english;
+
+        enBlock.appendChild(enLabel);
+        enBlock.appendChild(enText);
+
+        transWrap.appendChild(kuBlock);
+        transWrap.appendChild(enBlock);
+
+        card.appendChild(top);
+        card.appendChild(arDiv);
+        card.appendChild(transWrap);
+
+        versesContainer.appendChild(card);
+      });
+    }
+
+    // Audio Functions
+    function togglePlayIndex(index, playSequence) {
+      if (activeAudioIndex === index && !audioPlayer.paused) {
+        stopAudio();
+        return;
+      }
+      isPlayingAll = playSequence;
+      playVerseAt(index);
+    }
+
+    function playVerseAt(index) {
+      if (index < 0 || index >= currentPlaylist.length) {
+        stopAudio();
+        return;
+      }
+      clearPlayingHighlights();
+      activeAudioIndex = index;
+
+      const card = document.getElementById(`ayah-card-${index}`);
+      if (card) {
+        card.classList.add("playing");
+        const btn = card.querySelector(".play-ayah-btn");
+        if (btn) btn.textContent = "⏸ Pause";
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      playAllBtn.textContent = isPlayingAll ? "⏸ Stop Audio" : "▶ Play All";
+
+      audioPlayer.src = currentPlaylist[index];
+      audioPlayer.play().catch((e) => console.warn("Audio playback blocked:", e));
+    }
+
+    audioPlayer.addEventListener("ended", () => {
+      if (isPlayingAll && activeAudioIndex + 1 < currentPlaylist.length) {
+        playVerseAt(activeAudioIndex + 1);
+      } else {
+        stopAudio();
+      }
+    });
+
+    function stopAudio() {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      activeAudioIndex = -1;
+      isPlayingAll = false;
+      playAllBtn.textContent = "▶ Play All";
+      clearPlayingHighlights();
+    }
+
+    function clearPlayingHighlights() {
+      document.querySelectorAll(".ayah-card.playing").forEach((el) => el.classList.remove("playing"));
+      document.querySelectorAll(".play-ayah-btn").forEach((btn) => (btn.textContent = "▶ Listen"));
+    }
+
+    // UI Helpers
+    function showLoading(msg) {
+      versesContainer.innerHTML = `
+        <div class="status-box">
+          <div class="spinner"></div>
+          <p>${msg}</p>
+        </div>`;
+    }
+
+    function showError(msg) {
+      versesContainer.innerHTML = `
+        <div class="status-box">
+          <p>${msg}</p>
+        </div>`;
+    }
+
+    function updateNavButtons() {
+      if (mode === "surah") {
+        prevBtn.disabled = currentSurah <= 1;
+        nextBtn.disabled = currentSurah >= 114;
+      } else {
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= 604;
+      }
+    }
+
+    // Event Listeners
+    modeSelect.addEventListener("change", () => {
+      mode = modeSelect.value;
+      if (mode === "surah") {
+        surahSelect.classList.remove("hidden");
+        pageInputWrap.classList.remove("show");
+        loadSurah(currentSurah);
+      } else {
+        surahSelect.classList.add("hidden");
+        pageInputWrap.classList.add("show");
+        loadPage(currentPage);
+      }
+    });
+
+    surahSelect.addEventListener("change", () => {
+      loadSurah(Number(surahSelect.value));
+    });
+
+    goPageBtn.addEventListener("click", () => {
+      loadPage(Number(pageInput.value));
+    });
+
+    pageInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loadPage(Number(pageInput.value));
+    });
+
+    langFilter.addEventListener("change", () => {
+      langMode = langFilter.value;
+      document.querySelectorAll(".ku-block").forEach((el) => {
+        el.classList.toggle("hidden", langMode === "en");
+      });
+      document.querySelectorAll(".en-block").forEach((el) => {
+        el.classList.toggle("hidden", langMode === "ku");
+      });
+    });
+
+    fontUpBtn.addEventListener("click", () => {
+      arabicFontScale = Math.min(3.2, arabicFontScale + 0.15);
+      transFontScale = Math.min(1.5, transFontScale + 0.08);
+      document.documentElement.style.setProperty("--arabic-size", `${arabicFontScale}rem`);
+      document.documentElement.style.setProperty("--trans-size", `${transFontScale}rem`);
+    });
+
+    fontDownBtn.addEventListener("click", () => {
+      arabicFontScale = Math.max(1.3, arabicFontScale - 0.15);
+      transFontScale = Math.max(0.85, transFontScale - 0.08);
+      document.documentElement.style.setProperty("--arabic-size", `${arabicFontScale}rem`);
+      document.documentElement.style.setProperty("--trans-size", `${transFontScale}rem`);
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (mode === "surah" && currentSurah > 1) loadSurah(currentSurah - 1);
+      if (mode === "page" && currentPage > 1) loadPage(currentPage - 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (mode === "surah" && currentSurah < 114) loadSurah(currentSurah + 1);
+      if (mode === "page" && currentPage < 604) loadPage(currentPage + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    playAllBtn.addEventListener("click", () => {
+      if (isPlayingAll && !audioPlayer.paused) {
+        stopAudio();
+      } else {
+        togglePlayIndex(0, true);
+      }
+    });
+
+    // Start
+    init();
+  </script>
+</body>
+</html>
